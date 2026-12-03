@@ -13,7 +13,6 @@ theme = gr.themes.Ocean(
 
 # Todos:
 # - Make more robust
-#   - when seed empty, don't add --seed_* to command
 #   - when seed_a == seed_b, deactivate Generate button
 
 head = """
@@ -30,7 +29,7 @@ with gr.Blocks(title="Black Latents | Latent Diffusion") as demo:
         "With this app you can spawn millions of unheard audio items using [RAVE-Latent Diffusion](https://github.com/devstermarts/RAVE-Latent-Diffusion-Flex-Ed) and *[Black Latents](https://forum.ircam.fr/projects/detail/black-latents)*, a RAVE V2 VAE trained on the [Black Plastics series](https://soundcloud.com/martsman/sets/black-plastics-series)."
     )
     gr.Markdown(
-        "<small>Set up by [Martin Heinze | marts~](https://www.martstil.de) in December 2025. Licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)</small>"
+        "<small>Set up by [Martin Heinze | marts~](https://www.martstil.de) in December 2025 and updated in December 2026. Licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)</small>"
     )
     with gr.Row():
         with gr.Column():

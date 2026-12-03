@@ -25,7 +25,7 @@ Clone this repository, run pip install on requirements.txt
 ```bash
 git clone https://github.com/devstermarts/black-latents-latent-diffusion-app.git
 cd black-latents-latent-diffusion-app
-pip install .
+pip install -r requirements.txt
 ```
 
 Start the app with...
@@ -54,4 +54,4 @@ echo $HF_TOKEN # Double check if the token has been set.
 - [RAVE](https://github.com/acids-ircam/RAVE) is a variational autoencoder for fast and high-quality neural audio synthesis by Antoine Caillon and Philippe Esling (acids/IRCAM)
 
 ## License
-[_Black Latents_ | Latent Diffusion](https://github.com/devstermarts/black-latents-latent-diffusion-app) © 2025 by [Martin Heinze](https://github.com/devstermarts) is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+[_Black Latents_ | Latent Diffusion](https://codeberg.org/martstilde/black-latents-latent-diffusion-app) © 2025-2026 by [Martin Heinze](https://codeberg.org/martstilde) is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).

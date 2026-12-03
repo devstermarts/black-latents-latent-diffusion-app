@@ -1,7 +1,7 @@
 import os
 import shlex
 import subprocess
-
+import numpy
 import scipy.io.wavfile as wav
 from config.config import (
     RAVE_MODEL,
@@ -38,13 +38,24 @@ def command_parser(
         f"--diffusion_steps={diffusion_steps} "
         f"--output_path={TEMP_PATH} "
         f"--latent_scale={latent_scale} "
+        f"--name=blld "
     )
-    if lerp:
-        command += f"--seed_a={seed_a} --seed_b={seed_b} --lerp --lerp_factor={lerp_factor} --name=blld"
+
+    if seed_a is None:
+        print("Empty seed. Randomizing.")
+        seed_a = numpy.random.randint(0, 9999999)
+
+    command += f"--seed_a={seed_a} "
+    audio_path = f"{TEMP_PATH}/blld_{seed_a}.wav"
+
+    if lerp and seed_b is None:
+        print("Empty seed. Randomizing.")
+        seed_b = numpy.random.randint(0, 9999999)
+
+    if lerp and seed_b is not None:
+        command += f"--seed_b={seed_b} --lerp --lerp_factor={lerp_factor}"
         audio_path = f"{TEMP_PATH}/blld_{seed_a}_{seed_b}_slerp.wav"
-    else:
-        command += f"--seed={seed_a} --name=blld"
-        audio_path = f"{TEMP_PATH}/blld_{seed_a}.wav"
+
     try:
         args = shlex.split(command)
         result = subprocess.run(args, capture_output=True, text=True)
