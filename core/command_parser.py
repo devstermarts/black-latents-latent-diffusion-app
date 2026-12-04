@@ -36,7 +36,7 @@ def command_parser(
         f"--length_mult={multiplier} "
         f"--temperature={temperature} "
         f"--diffusion_steps={diffusion_steps} "
-        f"--output_path={TEMP_PATH} "
+        f"--output_path={TEMP_PATH}/output "
         f"--latent_scale={latent_scale} "
         f"--name=blld "
     )
@@ -45,31 +45,33 @@ def command_parser(
         print("Empty seed. Randomizing.")
         seed_a = numpy.random.randint(0, 9999999)
 
-    command += f"--seed_a={seed_a} "
-    audio_path = f"{TEMP_PATH}/blld_{seed_a}.wav"
+    audio_path = f"{TEMP_PATH}/output/blld_{seed_a}.wav"
 
     if lerp and seed_b is None:
         print("Empty seed. Randomizing.")
         seed_b = numpy.random.randint(0, 9999999)
 
     if lerp and seed_b is not None:
-        command += f"--seed_b={seed_b} --lerp --lerp_factor={lerp_factor}"
-        audio_path = f"{TEMP_PATH}/blld_{seed_a}_{seed_b}_slerp.wav"
+        command += f"--seed_a={seed_a} --seed_b={seed_b} --lerp --lerp_factor={lerp_factor}"
+        audio_path = f"{TEMP_PATH}/output/blld_{seed_a}_{seed_b}_slerp.wav"
+    else:
+        command += f"--seed={seed_a} "
+
+    print(f"Executing the following command: {command}")  # for debugging
 
     try:
         args = shlex.split(command)
         result = subprocess.run(args, capture_output=True, text=True)
-
         if result.returncode != 0:
             print("Failed!")
-
     except Exception as e:
         return e
 
-    print(f"Executing the following command: {command}")  # for debugging
-
     if os.path.exists(audio_path):
+        print(f"Path exists: {audio_path}")
         sample_rate, audio_data = wav.read(audio_path)
         # os.remove(audio_path) # Remove temp audio file after readying for streaming in gr.Audio
         return sample_rate, audio_data
+    else:
+        print(f"Path '{audio_path}‘ does not exist.")
     return None
