@@ -45,25 +45,26 @@ def command_parser(
         print("Empty seed. Randomizing.")
         seed_a = numpy.random.randint(0, 9999999)
 
-    audio_path = f"{TEMP_PATH}/output/blld_{seed_a}.wav"
-
     if lerp and seed_b is None:
         print("Empty seed. Randomizing.")
         seed_b = numpy.random.randint(0, 9999999)
 
-    if lerp and seed_b is not None:
+    if lerp:
         command += f"--seed_a={seed_a} --seed_b={seed_b} --lerp --lerp_factor={lerp_factor}"
         audio_path = f"{TEMP_PATH}/output/blld_{seed_a}_{seed_b}_slerp.wav"
     else:
         command += f"--seed={seed_a} "
+        audio_path = f"{TEMP_PATH}/output/blld_{seed_a}.wav"
 
     print(f"Executing the following command: {command}")  # for debugging
 
     try:
         args = shlex.split(command)
         result = subprocess.run(args, capture_output=True, text=True)
+
         if result.returncode != 0:
             print("Failed!")
+
     except Exception as e:
         return e
 
@@ -74,4 +75,4 @@ def command_parser(
         return sample_rate, audio_data
     else:
         print(f"Path '{audio_path}‘ does not exist.")
-    return None
+        return None
